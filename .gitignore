@@ -1,0 +1,14 @@
+/build/
+/dist/
+/server/
+/guest/work/
+*.exe
+*.dll
+*.zip
+*.smx
+*.pdb
+*.log
+*.dmp
+*.lnk
+*.user
+.vs/

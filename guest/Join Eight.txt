@@ -1,0 +1,29 @@
+﻿JOIN EIGHT   /   OPTIONAL WINDOWS GUEST HELPER
+
+Use the same LAN or shared virtual network as your group. Open Steam and
+sign in. You need Left 4 Dead 2 installed. Guests can skip the helper and
+paste the host's original invitation directly in the game console.
+
+1. Copy the entire invite from a trusted host, with no extra line breaks.
+2. Open Join Eight.exe and choose Paste invite (or Ctrl+V). Check that
+   the address matches the one your host gave you.
+3. With the game closed, choose Join. If needed, choose Browse and
+   select left4dead2.exe from your Steam library. Keep this window open
+   until the map loads.
+4. If the game is open or you stay at the main menu, choose Copy console
+   line. In Options > Keyboard/Mouse enable the developer console, then
+   press the key below Esc on a US keyboard. Paste the line there and
+   press Enter. If spectating, type !join in chat.
+
+Join creates one temporary eightjoin_*.cfg in the game's left4dead2\cfg
+folder. Steam reads it on startup. The helper removes the unchanged file
+three minutes after detecting the game, after five minutes if Steam
+doesn't launch it, or when the helper closes. A crash or an edited file
+can leave it behind. It contains a temporary invite code. Keep it private.
+
+The code stays in the game until you quit. Close Left 4 Dead 2 before
+playing on other servers. A new host session requires a new invite.
+
+Windows x64, .NET Framework 4.7.2 or newer. No administrator rights or
+Workshop subscriptions are required. The helper is unsigned. The startup
+method is experimental. Use the console fallback if the map doesn't open.
