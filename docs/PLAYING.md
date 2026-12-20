@@ -17,6 +17,14 @@ Choose a campaign and difficulty. With the game closed, select **Host and play**
 
 When the server is ready, select **Copy invite**. Share the line privately with your group. The roster fills a few seconds after the first person joins. Keep the host window open.
 
+## Join through Steam Workshop
+
+1. [Subscribe to 8 player Coop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860048709) and let the add-on load. Restart Left 4 Dead 2 if the menu hasn’t updated.
+2. Copy the full invite from a trusted host. Choose **Play Campaign → Join Eight**.
+3. Press **Ctrl+V** in the console. Check that the line contains only the host’s `setinfo eightkey` and `connect` commands, then press **Enter**. If you arrive as a spectator, type `!join` in game chat.
+
+The Workshop add-on gives guests a menu shortcut. Only the host needs the [Windows server installer](https://github.com/VeevSlop/Left4DeadEight/releases/latest/download/Left4DeadEight-Host.zip). If the button is missing, check for other add-ons that change the Campaign submenu or use the regular console below.
+
 ## Join with the game console
 
 1. Open Left 4 Dead 2. Under **Options → Keyboard/Mouse**, enable the developer console.

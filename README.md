@@ -11,7 +11,8 @@ Choose a download below or see [all releases](https://github.com/VeevSlop/Left4D
 | Role | Download | What to do |
 | --- | --- | --- |
 | Host | [Download for Windows](https://github.com/VeevSlop/Left4DeadEight/releases/latest/download/Left4DeadEight-Host.zip) | Extract the ZIP and run `Install Left 4 Dead Eight.exe`. |
-| Guest | None required | Paste the host’s invitation into the game console. |
+| Guest who wants a menu shortcut | [8 player Coop on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860048709) | Subscribe, choose **Play Campaign → Join Eight**, then paste the host’s invite and press **Enter**. |
+| Guest using the game console | None required | Paste the host’s invitation into the game console. |
 | Guest who wants a Windows helper | [Download for Windows](https://github.com/VeevSlop/Left4DeadEight/releases/latest/download/Left4DeadEight-Guest.zip) | Extract the ZIP and run `Join Eight.exe` with the game closed. |
 
 Each player needs a current Steam copy of Left 4 Dead 2. Both casts are included in that game. For group play, use a trusted LAN or a shared virtual LAN.
