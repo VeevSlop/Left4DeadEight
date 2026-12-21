@@ -22,6 +22,8 @@ try {
     }
     & .\build-host.ps1
     & .\guest\build.ps1 -Test
+    & .\tests\test-lan.ps1
+    & .\build-update.ps1 -Test
     $guest=@{'Join Eight.exe'='guest\Join Eight.exe';'Join Eight.txt'='guest\Join Eight.txt'}
     $files=@{'Left 4 Dead Eight.exe'='Left 4 Dead Eight.exe';'Start here.md'='docs\PLAYING.md'
         'Licenses/COPYING.txt'='plugins\COPYING.txt';'Licenses/SourceMod-LICENSE.txt'='plugins\SourceMod-LICENSE.txt'}
@@ -53,7 +55,9 @@ try {
     $setup=@{'Install Left 4 Dead Eight.exe'='build\Install Left 4 Dead Eight.exe';'Start here.md'='docs\PLAYING.md'}
     Write-EightArchive "$output\Left4DeadEight-Host.zip" $setup
     Write-EightArchive "$output\Left4DeadEight-Guest.zip" $guest
-    @('Left4DeadEight-Host.zip','Left4DeadEight-Guest.zip') | ForEach-Object {
+    Copy-Item -LiteralPath '.\guest\Join Eight.exe' -Destination "$output\Join-Eight.exe" -Force
+    Copy-Item -LiteralPath "$build\Update Left 4 Dead Eight.exe" -Destination "$output\Update-Left-4-Dead-Eight.exe" -Force
+    @('Left4DeadEight-Host.zip','Left4DeadEight-Guest.zip','Join-Eight.exe','Update-Left-4-Dead-Eight.exe') | ForEach-Object {
         (Get-FileHash -LiteralPath "$output\$_" -Algorithm SHA256).Hash.ToLowerInvariant()+'  '+$_
     } | Set-Content -LiteralPath "$output\SHA256SUMS.txt" -Encoding ASCII
     Get-Content -LiteralPath "$output\SHA256SUMS.txt"

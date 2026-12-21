@@ -2,9 +2,11 @@
 
 ## Build the Windows packages
 
-Use a 64-bit Windows PC with the .NET Framework 4.7.2 or newer and Windows PowerShell 5.1 or PowerShell 7. Review the files, then run `./build-release.ps1` from a checkout. It uses the .NET Framework C# compiler, runs the guest fixture tests and writes both ZIPs and SHA256SUMS.txt to `dist`. No game files or logins are needed for packaging. Windows builds can differ in compiler metadata, so use the published checksums only for the published ZIPs.
+Use a 64-bit Windows PC with the .NET Framework 4.7.2 or newer and Windows PowerShell 5.1 or PowerShell 7. Review the files, then run `./build-release.ps1` from a checkout. It uses the .NET Framework C# compiler, runs the guest, discovery and updater fixture tests and writes the two ZIPs, standalone Join and Update apps and SHA256SUMS.txt to `dist`. No game files or logins are needed for packaging. Windows builds can differ in compiler metadata, so use the published checksums only for the published ZIPs.
 
 The host installer embeds the launcher, optional guest helper, configuration and plugin source. The two Windows applications for joining and hosting can also be built separately with `./guest/build.ps1 -Test` and `./build-host.ps1`. These apps have no external build dependencies beyond the Windows framework.
+
+The host and guest share `src/HomeLan.cs`. Run `./tests/test-lan.ps1` for offline protocol checks. Add `-Network` on a trusted test LAN to verify a disposable local host, broadcast discovery, session handoff, expiry and restart. This does not launch Steam. Run `./build-update.ps1 -Test` after building the host and guest to exercise backup and rollback with disposable files.
 
 ## Installation and developer checks
 

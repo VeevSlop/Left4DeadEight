@@ -7,13 +7,38 @@ using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Left 4 Dead Eight Host")]
 [assembly: System.Reflection.AssemblyProduct("Left 4 Dead Eight")]
-[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.3.0.0")]
 namespace Left4DeadEight {
 internal sealed class Window : Form {
     static readonly Color Ink=Color.FromArgb(245,245,237), Faint=Color.FromArgb(179,190,188),
         Tile=Color.FromArgb(40,49,50), Gold=Color.FromArgb(249,193,72), Lime=Color.FromArgb(183,219,127);
     readonly ComboBox map,level,route;
-    readonly CheckBox pairs,special;
+    readonly CheckBox pairs,special,share;
+    EightLan.HomeServer home;
+    bool homeFailed;
+    void EndHome(){
+        if(home!=null){home.Dispose();home=null;}
+    }
+    void Advertise(string[] fields){
+        if(!share.Checked || ip=="127.0.0.1" || homeFailed)return;
+        int humans;
+        if(!int.TryParse(fields[2],out humans) || humans<0 || humans>8){EndHome();return;}
+        try {
+            if(!EightLan.HomeServer.Bound(ip)){EndHome();foot.Text="Waiting for the game port before showing this server to friends.";return;}
+            if(home==null){
+                var link=EightLan.Link.At(ip);
+                if(link==null)throw new InvalidOperationException();
+                home=new EightLan.HomeServer(link,code,map.SelectedIndex,humans);
+                foot.Text="Visible on your home network. Friends can open Join Eight and click Join. Keep this window open.";
+            } else {
+                if(!home.Running)throw new InvalidOperationException();
+                home.Update(map.SelectedIndex,humans);
+            }
+        }catch(Exception){
+            EndHome();homeFailed=true;
+            foot.Text="Home discovery is unavailable. Use Copy invite and have friends click Paste invite in Join Eight.";
+        }
+    }
     readonly NumericUpDown step;
     readonly Label status,foot,preview,routeHint;
     readonly Button start,play,copy;
@@ -68,14 +93,14 @@ internal sealed class Window : Form {
         c.Items.AddRange(items);c.SelectedIndex=index;return c;
     }
     Button ActionAt(string title,int x,int w,EventHandler clicked) {
-        var b=Item(new Button{Text=title,FlatStyle=FlatStyle.Flat,BackColor=Tile,Cursor=Cursors.Hand},x,459,w,43);
+        var b=Item(new Button{Text=title,FlatStyle=FlatStyle.Flat,BackColor=Tile,Cursor=Cursors.Hand},x,500,w,43);
         b.FlatAppearance.BorderSize=0;b.Click+=clicked;return b;
     }
     public Window(){
         Text="Left 4 Dead Eight    /    Private campaign";
         Font=new Font("Segoe UI",15,FontStyle.Regular,GraphicsUnit.Pixel);
         BackColor=Color.FromArgb(20,26,27);
-        ClientSize=new Size(640,609); FormBorderStyle=FormBorderStyle.FixedSingle;
+        ClientSize=new Size(640,650); FormBorderStyle=FormBorderStyle.FixedSingle;
         StartPosition=FormStartPosition.CenterScreen; MaximizeBox=false;
         AutoScaleMode=AutoScaleMode.None;
         TextAt("LEFT 4 DEAD",25,15,230,49,Ink,32,true);
@@ -91,31 +116,50 @@ internal sealed class Window : Form {
         choices[0]="This PC only";
         route=Options(28,206,241,choices,0);
         routeHint=TextAt("",288,187,325,53,Faint,13);
-        route.SelectedIndexChanged+=delegate{RouteHint();};
+        share=Item(new CheckBox{Text="Show on home network",AutoSize=false},28,250,244,35);
+        share.ForeColor=Gold;
+        TextAt("Anyone on this home network can join. Use only on a network you trust.",288,245,324,48,Faint,13);
+        route.SelectedIndexChanged+=delegate{share.Checked=false; RouteHint();};
+        share.CheckedChanged+=delegate {
+            if(share.Checked && route.SelectedIndex==0){
+                try {
+                    var links=EightLan.Link.Available();
+                    if(links.Count==1){
+                        int selected=Array.IndexOf(ips,links[0].Local.ToString());
+                        if(selected>0){route.SelectedIndex=selected;share.Checked=true;return;}
+                    }
+                }catch(Exception){}
+                share.Checked=false;
+                foot.Text="Choose your home Wi-Fi or Ethernet address first. Then turn on Show on home network.";
+                return;
+            }
+            foot.Text=share.Checked?"Click Host and play with your game closed. Friends can join once the server is ready.":
+                "Close the game before Host and play. Choose a home address to play with friends.";
+        };
         RouteHint();
-        Item(new Panel{BackColor=Tile},28,254,584,2);
-        TextAt("INFECTED",27,267,160,25,Gold,14,true);
-        TextAt("Applies while you play",375,267,237,25,Faint,13).TextAlign=ContentAlignment.MiddleRight;
-        special=Item(new CheckBox{Text="Double ordinary specials",Checked=true},28,301,281,32);
-        pairs=Item(new CheckBox{Text="Double Tanks and Witches",Checked=true},320,301,292,32);
-        TextAt("Pressure eases when anyone goes down. Boss pairs need four or more standing.",28,333,587,25,Faint,13);
-        TextAt("Extra commons per standing human above four",28,369,435,32,Ink,15,true);
-        step=Item(new NumericUpDown{Minimum=0,Maximum=30,Value=20,Increment=5,BackColor=Tile,BorderStyle=BorderStyle.FixedSingle},475,371,82,28);
-        TextAt("%",564,369,46,30,Ink,15,true);
-        preview=TextAt("",28,404,590,27,Faint);
+        Item(new Panel{BackColor=Tile},28,295,584,2);
+        TextAt("INFECTED",27,308,160,25,Gold,14,true);
+        TextAt("Applies while you play",375,308,237,25,Faint,13).TextAlign=ContentAlignment.MiddleRight;
+        special=Item(new CheckBox{Text="Double ordinary specials",Checked=true},28,342,281,32);
+        pairs=Item(new CheckBox{Text="Double Tanks and Witches",Checked=true},320,342,292,32);
+        TextAt("Pressure eases when anyone goes down. Boss pairs need four or more standing.",28,374,587,25,Faint,13);
+        TextAt("Extra commons per standing human above four",28,410,435,32,Ink,15,true);
+        step=Item(new NumericUpDown{Minimum=0,Maximum=30,Value=20,Increment=5,BackColor=Tile,BorderStyle=BorderStyle.FixedSingle},475,412,82,28);
+        TextAt("%",564,410,46,30,Ink,15,true);
+        preview=TextAt("",28,445,590,27,Faint);
         special.CheckedChanged+=Change;pairs.CheckedChanged+=Change;step.ValueChanged+=Change;Change(null,null);
         start=ActionAt("Host and play",28,194,StartStop);start.BackColor=Gold;start.ForeColor=BackColor;
         play=ActionAt("Server only",232,185,StartStop);
         copy=ActionAt("Copy invite",427,185,delegate{
-            try {Clipboard.SetText(Match.Command(ip,code)); foot.Text="Copied. Guests paste this line in the game console. Share it privately."; }
+            try {Clipboard.SetText(Match.Command(ip,code)); foot.Text="Send it privately. Friends open Join Eight, click Paste invite, then Join."; }
             catch(Exception e){Error(e);}
         });
         copy.Enabled=false;
-        status=TextAt("Ready to start",28,518,590,34,Lime,16,true);
-        foot=TextAt("Already at the menu? Host and play joins solo. For a group, use Server only and Copy invite.",28,551,590,49,Faint,14);
+        status=TextAt("Ready to start",28,559,590,34,Lime,16,true);
+        foot=TextAt("Close the game before Host and play. For friends at home, check Show on home network.",28,592,590,49,Faint,14);
         tick.Tick+=Poll;
         using(Graphics g=CreateGraphics()){
-            float scale=Math.Min(g.DpiX/96f,Math.Min((Screen.PrimaryScreen.WorkingArea.Height-66)/609f,(Screen.PrimaryScreen.WorkingArea.Width-40)/640f));
+            float scale=Math.Min(g.DpiX/96f,Math.Min((Screen.PrimaryScreen.WorkingArea.Height-66)/650f,(Screen.PrimaryScreen.WorkingArea.Width-40)/640f));
             if(scale>1.05f){Scale(new SizeF(scale,scale)); foreach(Control child in Controls)
                 child.Font=new Font(child.Font.FontFamily,child.Font.Size*scale,child.Font.Style,child.Font.Unit);}
         }
@@ -132,16 +176,21 @@ internal sealed class Window : Form {
     async void StartStop(object sender,EventArgs args){
         try {
             if(proc!=null) {
-                Match.Stop(); stopping=true; copy.Enabled=play.Enabled=start.Enabled=false;
+                Match.Stop(); EndHome(); stopping=true; copy.Enabled=play.Enabled=start.Enabled=false;
                 status.Text="Closing the dedicated server…";return;
             }
-            ip=ips[route.SelectedIndex];code=Match.GroupCode();
+            ip=ips[route.SelectedIndex];
+            if(share.Checked && (ip=="127.0.0.1" || EightLan.Link.At(ip)==null)){
+                foot.Text="Choose your home Ethernet or Wi-Fi address, or uncheck sharing and use a private invite.";return;
+            }
+            homeFailed=false;
+            code=Match.GroupCode();
             int campaign=map.SelectedIndex,difficulty=level.SelectedIndex,n=(int)step.Value;
             bool launch=sender==start, bosses=pairs.Checked, specials=special.Checked;
             joinMenu=launch && ip=="127.0.0.1" && Process.GetProcessesByName("left4dead2").Length>0;
             if(joinMenu) launch=false;
             starting=true;
-            route.Enabled=map.Enabled=level.Enabled=play.Enabled=start.Enabled=step.Enabled=pairs.Enabled=special.Enabled=false;
+            share.Enabled=route.Enabled=map.Enabled=level.Enabled=play.Enabled=start.Enabled=step.Enabled=pairs.Enabled=special.Enabled=false;
             status.Text=launch?"Waiting for Steam to launch the game…":"Starting the server…";
             foot.Text="The match will use the selected private address. Keep this window open.";
             try{
@@ -150,7 +199,7 @@ internal sealed class Window : Form {
                 starting=false; start.Enabled=step.Enabled=pairs.Enabled=special.Enabled=true;
                 if(proc==null){
                     status.Text="Could not start. Check the message and try again.";
-                    route.Enabled=map.Enabled=level.Enabled=play.Enabled=true;
+                    share.Enabled=route.Enabled=map.Enabled=level.Enabled=play.Enabled=true;
                 }
             }
             since=DateTime.UtcNow;stopping=ready=false;
@@ -162,9 +211,9 @@ internal sealed class Window : Form {
     void Poll(object sender,EventArgs args){
         if(proc==null)return;
         if(proc.HasExited){
-            tick.Stop();int result=proc.ExitCode;proc.Dispose();proc=null;code=null;
+            EndHome();tick.Stop();int result=proc.ExitCode;proc.Dispose();proc=null;code=null;
             try{Match.Clear();}catch(Exception e){Error(e);}
-            route.Enabled=map.Enabled=level.Enabled=start.Enabled=play.Enabled=true;copy.Enabled=false;
+            share.Enabled=route.Enabled=map.Enabled=level.Enabled=start.Enabled=play.Enabled=true;copy.Enabled=false;
             start.Text="Host and play";
             status.Text=stopping && result==0?"Server closed.":stopping?"Server closed with a shutdown error.":"Server exited. Check the log before retrying.";
             foot.Text=result==0?"Start again for a new private invite.":result==-1073740791 && stopping?"The dedicated server faulted after quit. You can start a fresh session.":"Exit "+result+". See server\\left4dead2\\console.log for details.";
@@ -174,7 +223,7 @@ internal sealed class Window : Form {
         string raw=Match.Read();
         string[] parts=raw.Split(' ');
         if(parts.Length<9 || parts[0]!="READY"){
-            if((DateTime.UtcNow-since).TotalSeconds>10){
+            EndHome();copy.Enabled=false; if((DateTime.UtcNow-since).TotalSeconds>10){
                 status.Text="Waiting for the map and server checks…";
                 copy.Enabled=play.Enabled=false;
             }
@@ -185,9 +234,9 @@ internal sealed class Window : Form {
                 joinMenu=false;
                 try{Match.JoinLocal();}catch(Exception e){Error(e);}
             }
-            ready=true;foot.Text=ip=="127.0.0.1"?"This PC only. If Steam doesn’t join, paste the invite into the game console.":"Share the invite privately. Guests paste it into the game console. Type !join if spectating.";
+            ready=true;foot.Text=ip=="127.0.0.1"?"This PC only. If Steam doesn’t join, paste the invite into the game console.":"Use Copy invite. Friends can paste it in Join Eight with the game closed.";
         }
-        copy.Enabled=true;
+        Advertise(parts); copy.Enabled=true;
         status.Text=parts[1]+"    •    Humans "+parts[2]+"    •    AI "+parts[3]+"    •    Characters "+parts[4]+"/8";
         if(parts.Length>=11 && parts[9]!="8" && parts[2]!="0")
             status.Text="Standing "+parts[9]+"/8    •    Humans "+parts[2]+"    •    AI "+parts[3]+"    •    Special cap "+parts[10];
@@ -199,7 +248,7 @@ internal sealed class Window : Form {
         if((starting || (proc!=null && !proc.HasExited)) && e.CloseReason==CloseReason.UserClosing){
             e.Cancel=true;foot.Text="Use Stop server before closing. Minimize this window to keep playing.";
         }
-        base.OnFormClosing(e);
+        EndHome();base.OnFormClosing(e);
     }
     [STAThread] static void Main(string[] args){
         Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);

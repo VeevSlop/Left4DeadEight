@@ -28,7 +28,7 @@ static partial class Install {
         string[] item=Archives[index];
         string file=Path.Combine(folder,item[0]+".zip");
         var req=(HttpWebRequest)WebRequest.Create(item[1]);
-        req.Timeout=60000;req.ReadWriteTimeout=60000;req.UserAgent="Left4DeadEight-Setup/1.2";
+        req.Timeout=60000;req.ReadWriteTimeout=60000;req.UserAgent="Left4DeadEight-Setup/1.3";
         try{
             using(cancel.Register(req.Abort))
             using(var response=req.GetResponse())

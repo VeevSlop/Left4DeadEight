@@ -1,29 +1,30 @@
-﻿JOIN EIGHT   /   OPTIONAL WINDOWS GUEST HELPER
+LEFT 4 DEAD EIGHT   /   1.3   /   QUICK START
 
-Use the same LAN or shared virtual network as your group. Open Steam and
-sign in. You need Left 4 Dead 2 installed. Guests can skip the helper and
-paste the host's original invitation directly in the game console.
+Everyone needs their own Steam copy of Left 4 Dead 2. Start Steam and close the game.
 
-1. Copy the entire invite from a trusted host, with no extra line breaks.
-2. Open Join Eight.exe and choose Paste invite (or Ctrl+V). Check that
-   the address matches the one your host gave you.
-3. With the game closed, choose Join. If needed, choose Browse and
-   select left4dead2.exe from your Steam library. Keep this window open
-   until the map loads.
-4. If the game is open or you stay at the main menu, choose Copy console
-   line. In Options > Keyboard/Mouse enable the developer console, then
-   press the key below Esc on a US keyboard. Paste the line there and
-   press Enter. If spectating, type !join in chat.
+IF YOU ARE JOINING
+1. Open Join Eight.exe. Give it a few seconds to find games.
+2. Choose your friend's game. If there is only one, it is already selected.
+3. Click Join. Leave this window open while Steam starts the game.
+If you are watching instead of playing, type !join in game chat.
 
-Join creates one temporary eightjoin_*.cfg in the game's left4dead2\cfg
-folder. Steam reads it on startup. The helper removes the unchanged file
-three minutes after detecting the game, after five minutes if Steam
-doesn't launch it, or when the helper closes. A crash or an edited file
-can leave it behind. It contains a temporary invite code. Keep it private.
+IF YOU ARE HOSTING
+1. If you have version 1.2, stop the server and close both launchers.
+   Run Update Left 4 Dead Eight.exe on the host PC, select the installed
+   folder if needed and click Update. No need to download the server again.
+2. Open Left 4 Dead Eight. Turn on Show on home network.
+   If asked, choose the Wi-Fi or Ethernet address your family uses.
+   Anyone on that local network can join. Only use it at home with people you trust.
+3. Click Host and play. Keep the host window open. Tell friends when you are in the game.
+   Use Stop server when everyone is finished.
 
-The code stays in the game until you quit. Close Left 4 Dead 2 before
-playing on other servers. A new host session requires a new invite.
+CAN'T FIND THE GAME?
+The host can click Copy invite and send the whole line privately.
+The guest copies the line, clicks Paste invite in Join Eight, then clicks Join.
+Guests in other homes need an existing shared virtual LAN. Select that address
+on the host. The helper does not create a VPN or an internet relay.
+The Workshop shortcut is optional and still uses the console.
 
-Windows x64, .NET Framework 4.7.2 or newer. No administrator rights or
-Workshop subscriptions are required. The helper is unsigned. The startup
-method is experimental. Use the console fallback if the map doesn't open.
+If Windows blocks a launcher, keep your protection on. Do not disable your firewall.
+For a first-time host installation or more help, visit
+https://github.com/VeevSlop/Left4DeadEight

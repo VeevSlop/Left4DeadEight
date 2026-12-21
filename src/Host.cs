@@ -139,7 +139,7 @@ internal static class Match {
         Process.Start("steam://connect/"+Address("127.0.0.1")+":"+Port);
     }
     internal static void Play(string bind) {
-        if(Process.GetProcessesByName("left4dead2").Length!=0) throw new Exception("The game is open. Use Copy invite and paste it into the game console.");
+        if(Process.GetProcessesByName("left4dead2").Length!=0) throw new Exception("Close Left 4 Dead 2 first. Then click Host and play to start with friends.");
         string steam=Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam","SteamExe",null) as string;
         if(String.IsNullOrEmpty(steam) || !File.Exists(steam) || Process.GetProcessesByName("steam").Length==0)
             throw new Exception("Open Steam first.");

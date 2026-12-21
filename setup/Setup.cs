@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 using System.Reflection;
 [assembly: AssemblyTitle("Left 4 Dead Eight • Host Setup")]
 [assembly: AssemblyProduct("Left 4 Dead Eight")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
 namespace EightSetup {
 static partial class Install {
     internal const string Product="Left 4 Dead Eight";
@@ -64,7 +64,7 @@ internal sealed class Setup : Form {
         StartPosition=FormStartPosition.CenterScreen;FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;
         AutoScaleMode=AutoScaleMode.None;ClientSize=new Size(660,506);ForeColor=Paper;BackColor=Dark;
         Line("LEFT 4 DEAD",28,14,220,53,32,Paper,true);Line("EIGHT",242,14,142,53,32,Gold,true);
-        Line("WEB SETUP    /    1.2",400,22,229,36,14,Mute,true).TextAlign=ContentAlignment.MiddleRight;
+        Line("WEB SETUP    /    1.3",400,22,229,36,14,Mute,true).TextAlign=ContentAlignment.MiddleRight;
         Line("Eight survivors, AI teammates and adaptive infected spawns.",30,66,600,28,16,Paper);
         Line("Setup downloads the dedicated server from Steam and the required plugins from their developers. You need an internet connection and a Steam copy of Left 4 Dead 2 to play.",30,101,596,66,14,Mute);
         Place(new Panel{BackColor=Tile},30,179,600,2);

@@ -7,15 +7,31 @@
 3. Choose **Install host**. Keep the internet connection active while setup downloads the dedicated server and builds the plugins. SteamCMD signs in anonymously. Setup never needs your Steam password.
 4. Sign in to Steam and choose **Open host**. For later matches, use the desktop shortcut or `Left 4 Dead Eight.exe` beside the installed `server` folder.
 
+## Update a version 1.2 host
+
+Stop the server and close both launchers. Open [Update Left 4 Dead Eight](https://github.com/VeevSlop/Left4DeadEight/releases/latest/download/Update-Left-4-Dead-Eight.exe). If needed, select the installed folder containing `Left 4 Dead Eight.exe` and the `server` folder. Click **Update**. The updater keeps backups of changed launchers. It leaves the existing server and settings in place. Give every guest the new Join Eight app.
+
 ## Start a match
 
-For a solo trial, select **This PC only**. This mode uses a private network adapter and accepts players only from the host PC. Seven bots join you.
+Start Steam with the game closed. For solo play leave **This PC only** selected. For friends at home, check **Show on home network**. If the app finds a single home adapter it selects it for you. Otherwise choose your Wi-Fi or Ethernet address first and check the box again. Click **Host and play**. Wait until the game loads. Keep the host window open.
 
-For friends, select **Host address** and choose the address everyone can reach. Use a shared virtual LAN if the group is split across homes. The launcher uses UDP port 27185. It does not set up a VPN or public hosting.
+Sharing starts off. When enabled, it allows anyone on the same trusted local network to join. Discovery starts only once the game reports ready and its UDP port is bound. The discovery reply lists the campaign, address and number of human players. A guest receives the encrypted session invite after clicking Join. This does not authenticate the identity of a host or secure game traffic. Only join games you recognize. Stop the server to end sharing and invalidate the current invite.
 
-Choose a campaign and difficulty. With the game closed, select **Host and play**. If you are already at the game menu and hosting a group, use **Server only** and join through the console like a guest.
+## Join without the console
 
-When the server is ready, select **Copy invite**. Share the line privately with your group. The roster fills a few seconds after the first person joins. Keep the host window open.
+1. Open Steam. Close Left 4 Dead 2. Open [Join Eight](https://github.com/VeevSlop/Left4DeadEight/releases/latest/download/Join-Eight.exe).
+2. Select your friend’s campaign under **Home games**. A single game is selected automatically.
+3. Click **Join**. Keep the helper open while Steam starts your game. If you are watching instead of playing, type `!join` in chat.
+
+If you don’t see a game, check that both PCs are on the same home network and subnet. Guest Wi-Fi can isolate players. **Ready to start** means the server is off. Check that the host selected the right address, turned on sharing and started a game. If there are still no games, choose **Refresh** or use a private invite.
+
+The game uses UDP 27185. Home discovery uses UDP 27186. The apps do not change any firewall or router settings. Keep protections enabled. A visible game confirms launcher communication. The game port can still be blocked between PCs.
+
+## Private invites and friends in other homes
+
+For a private game, select the shared network address and leave **Show on home network** off. For different homes, use an existing shared virtual LAN and choose its address. The launcher does not set up a VPN or public hosting. Click **Host and play**, wait for the server to start and click **Copy invite**. Send the whole line privately. Guests open Join Eight with the game closed, click **Paste invite**, check the address and click **Join**. This also works with older 1.2 hosts.
+
+The app creates a temporary `eightjoin_*.cfg` in the game’s config folder and removes it after startup or when the helper closes. A crash or edit can leave the file behind. Treat it like a private invitation.
 
 ## Join through Steam Workshop
 
@@ -30,12 +46,6 @@ The Workshop add-on gives guests a menu shortcut. Only the host needs the [Windo
 1. Open Left 4 Dead 2. Under **Options → Keyboard/Mouse**, enable the developer console.
 2. At the main menu, press the console key, usually the key below **Esc** on a US keyboard.
 3. Paste the complete invitation from a trusted host and press **Enter**. If you arrive as a spectator, type `!join` in game chat.
-
-### Optional Windows helper
-
-With Steam running and the game closed, open `Join Eight.exe`, choose **Paste invite**, check the host address and choose **Join**. Keep the helper open until the map loads. If you stay at the menu, use **Copy console line** and follow the steps above.
-
-The helper writes a temporary `eightjoin_*.cfg` containing the invite in the game’s `left4dead2/cfg` folder. It removes the unchanged file automatically. A crash or a manual edit can leave it behind. Keep that file private.
 
 ## Adjust difficulty during play
 
@@ -57,7 +67,7 @@ These controls add no medkits, pills, adrenaline or defibrillators.
 
 ## Finish or troubleshoot
 
-- **Invite fails** — Check that everyone can reach the selected host address. Each server start creates a fresh code. Use the latest invitation in the game console.
+- **Invite fails** — Check that everyone can reach the selected host address. Each server start creates a fresh code. Use the latest invitation with Paste invite in Join Eight.
 - **Missing portraits** — Check the host’s **Characters** count. The game HUD has limited space for teammates.
 - **End the match** — Choose **Stop server** and wait for the host to report closure. Some systems report an error during shutdown. Quit the game before joining unrelated servers to clear the invite.
 - **Uninstall** — Stop the server, close the launcher, then remove the dedicated installation folder and its shortcut. Keep the Steam game folder intact.
